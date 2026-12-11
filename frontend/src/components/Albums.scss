@@ -73,9 +73,6 @@
 @media (max-width: $responsive-threshold-mobile) {
     .albums {
         grid-template-columns: 1fr;
-        justify-items: center;
-        max-width: 200px;
-        margin: 0 auto;
 
         .album {
             text-align: center;
