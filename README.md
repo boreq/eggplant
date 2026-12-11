@@ -230,7 +230,7 @@ that directory is on your `PATH`.
 
 [ci-badge]:https://github.com/boreq/eggplant/actions/workflows/ci.yml/badge.svg?branch=main
 [ci]:https://github.com/boreq/eggplant/actions/workflows/ci.yml?query=branch%3Amain
-[screenshot]: https://user-images.githubusercontent.com/1935975/108577272-5bb61100-7318-11eb-8aba-5fcc0183b58c.png
+[screenshot]: https://0x46.net/projects/2021/02/01/eggplant/media/preview.webp
 [anchor-music-directory]: #music-directory
 [anchor-supported-track-extensions]: #supported-track-extensions
 [anchor-supported-thumbnail-extensions]: #supported-thumbnail-extensions
