@@ -2,6 +2,7 @@ import { Component, Vue, Prop, Watch } from 'vue-property-decorator';
 import { TrackWithAlbum } from '@/dto/TrackWithAlbum';
 import { ApiService } from '@/services/ApiService';
 import { DurationLoader } from '@/services/DurationLoader';
+import { isMobile } from '@/services/Responsive';
 
 import MainHeader from '@/components/MainHeader.vue';
 import SubHeader from '@/components/SubHeader.vue';
@@ -37,9 +38,6 @@ export default class Search extends Vue {
     result: SearchResults = null;
 
     showAllTracks: boolean = false;
-    showAllAlbums: boolean = false;
-
-    albumsTogglingAvailable: boolean = false;
 
     private readonly initialTrackLimit = 5;
 
@@ -56,7 +54,6 @@ export default class Search extends Vue {
     @Watch('query', { immediate: true })
     onQueryChanged(): void {
         this.showAllTracks = false;
-        this.showAllAlbums = false;
         this.scheduleTimeout();
     }
 
@@ -100,18 +97,14 @@ export default class Search extends Vue {
     }
 
     get displayedTracks(): TrackWithAlbum[] {
-        if (!this.showAllTracks) {
+        if (!this.showAllTracks && !isMobile()) {
             return this.tracks.slice(0, this.initialTrackLimit);
         }
         return this.tracks;
     }
 
     get canToggleTracks(): boolean {
-        return this.tracks.length > this.initialTrackLimit;
-    }
-
-    get canToggleAlbums(): boolean {
-        return this.hasAlbums && this.albumsTogglingAvailable;
+        return !isMobile() && this.tracks.length > this.initialTrackLimit;
     }
 
     selectAlbum(event: PartialAlbum): void {

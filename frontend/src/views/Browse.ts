@@ -3,6 +3,7 @@ import { ApiService } from '@/services/ApiService';
 import { DurationLoader } from '@/services/DurationLoader';
 import { HttpStatus } from '@/services/HttpStatus';
 import { NavigationService } from '@/services/NavigationService';
+import { isMobile } from '@/services/Responsive';
 import { Album, PartialAlbum } from '@/dto/Album';
 import { Library } from '@/dto/Library';
 import { User } from '@/dto/User';
@@ -79,9 +80,6 @@ export default class Browse extends Vue {
     highlightTrackId: string | null = null;
 
     showAllTracks: boolean = false;
-    showAllAlbums: boolean = false;
-
-    albumsTogglingAvailable: boolean = false;
 
     private readonly initialTrackLimit = 5;
 
@@ -111,7 +109,6 @@ export default class Browse extends Vue {
             this.album = null;
             this.state = BrowseState.Loading;
             this.showAllTracks = false;
-            this.showAllAlbums = false;
             this.load();
             this.scrollToTop();
         }
@@ -409,29 +406,15 @@ export default class Browse extends Vue {
         return !!(this.albums && this.albums.length > 0);
     }
 
-    get hasTracks(): boolean {
-        return !!(this.album && this.album.tracks && this.album.tracks.length > 0);
-    }
-
     get displayedEntries(): TrackWithAlbum[] {
-        if (this.hasAlbums && !this.showAllTracks) {
+        if (this.hasAlbums && !this.showAllTracks && !isMobile()) {
             return this.entries.slice(0, this.initialTrackLimit);
         }
         return this.entries;
     }
 
     get canToggleTracks(): boolean {
-        return this.hasAlbums && this.entries.length > this.initialTrackLimit;
-    }
-
-    get albumsCollapsed(): boolean {
-        return this.hasTracks && !this.showAllAlbums;
-    }
-
-    get canToggleAlbums(): boolean {
-        return this.hasTracks
-            && this.hasAlbums
-            && this.albumsTogglingAvailable;
+        return !isMobile() && this.hasAlbums && this.entries.length > this.initialTrackLimit;
     }
 
     get totalDurationMinutes(): number {

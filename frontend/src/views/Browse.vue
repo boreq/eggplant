@@ -106,16 +106,8 @@
                 </div>
 
                 <div class="section" v-if="albums && albums.length > 0">
-                    <SubHeader text="Albums" :clickable="canToggleAlbums"
-                        @click="canToggleAlbums && (showAllAlbums = !showAllAlbums)">
-                        <template v-slot:action v-if="canToggleAlbums">
-                            <a>
-                                {{ showAllAlbums ? 'Show fewer' : 'View all ' + albums.length }}
-                            </a>
-                        </template>
-                    </SubHeader>
-                    <Albums :albums="albums" :collapsed="albumsCollapsed"
-                        @toggling-available="albumsTogglingAvailable = $event" @select-album="selectAlbum"></Albums>
+                    <SubHeader text="Albums"></SubHeader>
+                    <Albums :albums="albums" @select-album="selectAlbum"></Albums>
                 </div>
             </div>
 

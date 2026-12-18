@@ -19,16 +19,8 @@
             </div>
 
             <div class="section">
-                <SubHeader text="Albums" :clickable="canToggleAlbums"
-                    @click="canToggleAlbums && (showAllAlbums = !showAllAlbums)">
-                    <template v-slot:action v-if="canToggleAlbums">
-                        <a>
-                            {{ showAllAlbums ? 'Show fewer' : 'View all ' + albums.length }}
-                        </a>
-                    </template>
-                </SubHeader>
-                <Albums v-if="hasAlbums" :albums="albums" :parents="albumParents" :collapsed="!showAllAlbums"
-                    @toggling-available="albumsTogglingAvailable = $event" @select-album="selectAlbum"></Albums>
+                <SubHeader text="Albums"></SubHeader>
+                <Albums v-if="hasAlbums" :albums="albums" :parents="albumParents" @select-album="selectAlbum"></Albums>
                 <div class="message" v-else>
                     No albums found.
                 </div>
